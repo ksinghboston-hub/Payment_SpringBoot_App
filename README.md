@@ -1,4 +1,5 @@
 # WexPaymentApp — Corporate Payments Transaction API
+# Kulbir Singh - ksinghboston@gmail.com
 
 A Spring Boot REST API for storing and retrieving purchase transactions with real-time currency conversion via the US Treasury Reporting Rates of Exchange API.
 
@@ -106,7 +107,7 @@ GET /api/transactions/550e8400-e29b-41d4-a716-446655440000?currency=Euro
 
 While the app is running, open your browser and go to:
 
-**http://localhost:8080/h2-console**
+http://localhost:8081/h2-console
 
 - **JDBC URL:** `jdbc:h2:mem:paymentdb`
 - **Username:** `sa`
