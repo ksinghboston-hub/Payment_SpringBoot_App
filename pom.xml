@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Spring Boot Parent: This gives us sensible defaults for versions of all
+        libraries we use. Think of it as a "starter kit" of pre-approved library versions
+        that work well together, so we don't have to figure that out ourselves.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.1.12</version>
+        <relativePath/>
+    </parent>
+
+    <!-- Project identity: who made it and what it's called -->
+    <groupId>com.wex</groupId>
+    <artifactId>payment-app</artifactId>
+    <version>1.0.0</version>
+    <name>WexPaymentApp</name>
+    <description>Corporate Payments Transaction API</description>
+
+    <properties>
+        <!-- We are using Java 17 — a modern, stable "Long Term Support" version -->
+        <java.version>17</java.version>
+    </properties>
+
+    <dependencies>
+
+        <!--
+            Spring Boot Web: Gives us the ability to build REST APIs.
+            This is what turns our code into a web server that can receive HTTP requests.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!--
+            Spring Boot Data JPA: Lets us save and retrieve data from a database
+            without writing raw SQL. JPA = Java Persistence API.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!--
+            Spring Boot Validation: Lets us add rules to our data fields (e.g., "must not exceed 50 chars")
+            using simple annotations like @Size or @NotBlank.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!--
+            H2 Database: A lightweight in-memory database that runs inside our application.
+            Perfect for local development — no need to install a separate database.
+            In production, you would swap this for PostgreSQL or another real database.
+            "runtime" scope means it's only used when the app is actually running, not during compilation.
+        -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!--
+            Spring Boot Test: Everything we need to write automated tests —
+            JUnit (the testing framework), Mockito (for faking dependencies in unit tests),
+            and MockMvc (for simulating HTTP requests in integration tests).
+            "test" scope means this is only included when running tests, not in production.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!--
+                Spring Boot Maven Plugin: Lets us run the app with "mvn spring-boot:run"
+                and also packages everything into a single runnable JAR file for deployment.
+            -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
